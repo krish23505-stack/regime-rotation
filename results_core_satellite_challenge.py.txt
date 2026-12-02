@@ -1,0 +1,90 @@
+core_satellite_challenge v1
+Downloading price history from Yahoo Finance...
+Got 6016 trading days: 2003-01-02 to 2026-11-30
+
+Period: 2004-02-03 to 2026-11-30
+Design: 70% SPY + 30% top-3 momentum satellite (always invested)
+
+          Core-satellite  S&P 500 (SPY)  Satellite alone
+CAGR %             10.83          10.50            11.20
+Vol %              18.37          18.67            19.62
+Sharpe              0.65           0.63             0.64
+Max DD %          -53.62         -55.19           -51.85
+Total %           942.49         873.70          1024.67
+
+vs SPY: alpha +0.59% per year | beta 0.97 | alpha t-stat 0.93 | tracking error 3.07% | information ratio 0.08
+
+Era 2004-2015:
+          Core-satellite  S&P 500 (SPY)
+CAGR %              7.90           7.16
+Vol %              19.06          19.42
+Sharpe              0.49           0.45
+Max DD %          -53.62         -55.19
+Total %           147.30         127.77
+
+Era 2016-2026:
+          Core-satellite  S&P 500 (SPY)
+CAGR %             14.13          14.28
+Vol %              17.58          17.81
+Sharpe              0.84           0.84
+Max DD %          -32.51         -33.72
+Total %           321.56         327.49
+
+PASS/FAIL (rules set before seeing results):
+  [PASS] 2004-2015: CAGR higher than SPY (7.90% vs 7.16%)
+  [PASS] 2004-2015: Sharpe higher than SPY (0.49 vs 0.45)
+  [FAIL] 2016-2026: CAGR higher than SPY (14.13% vs 14.28%)
+  [PASS] 2016-2026: Sharpe higher than SPY (0.84 vs 0.84)
+  Worst drop vs SPY: -53.6% vs -55.2% (not part of the rules)
+
+OVERALL: Does NOT clear every test.
+
+Year by year:
+
+      Core-sat %  SPY %  Diff %
+Date                           
+2004         9.3    8.1     1.2
+2005        12.0    4.8     7.2
+2006        16.4   15.8     0.5
+2007         8.4    5.1     3.2
+2008       -35.5  -36.8     1.3
+2009        26.9   26.4     0.5
+2010        16.3   15.1     1.2
+2011         1.6    1.9    -0.3
+2012        13.6   16.0    -2.4
+2013        30.8   32.3    -1.6
+2014        12.0   13.5    -1.5
+2015        -0.3    1.2    -1.6
+2016         8.6   12.0    -3.4
+2017        20.7   21.7    -1.0
+2018        -3.0   -4.6     1.6
+2019        26.0   31.2    -5.2
+2020        25.0   18.3     6.7
+2021        24.6   28.7    -4.2
+2022       -10.1  -18.2     8.1
+2023        24.9   26.2    -1.3
+2024        19.2   24.9    -5.7
+2025        15.9   17.7    -1.8
+2026         9.0    8.3     0.7
+
+Years beating SPY: 11 of 23
+
+Stress periods:
+  2008 financial crisis    core-satellite   -53.0%   SPY   -54.8%
+  COVID crash              core-satellite   -32.2%   SPY   -33.4%
+  2022 bear market         core-satellite   -17.4%   SPY   -24.1%
+
+Robustness check (NOT used to choose anything; the headline design above was fixed first):
+Does the idea hold up if the satellite size or number of holdings changes?
+
+ holdings  satellite %  CAGR diff start-2015  CAGR diff 2016+  Sharpe  SPY Sharpe
+        3           15                  0.38            -0.06    0.64        0.63
+        3           30                  0.74            -0.15    0.65        0.63
+        3           50                  1.19            -0.31    0.66        0.63
+        5           15                  0.30            -0.08    0.64        0.63
+        5           30                  0.59            -0.17    0.65        0.63
+        5           50                  0.96            -0.32    0.66        0.63
+
+Saved core_satellite_equity.csv
+
+CAVEATS: one historical path, not a forecast. ETF history before 2007 uses a Treasury fund as cash. Costs are a flat 5 bps per unit traded. Returns are before taxes. 2016-2026 was seen before this design was chosen.
