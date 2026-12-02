@@ -1,0 +1,44 @@
+name: run-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Name of the test file to run"
+        required: true
+        default: "core_satellite_challenge.py"
+
+concurrency:
+  group: run-test
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      SCRIPT: ${{ inputs.script }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install yfinance pandas numpy
+
+      - name: Run the test
+        shell: bash
+        run: python "$SCRIPT" | tee "results_$SCRIPT.txt"
+
+      - name: Save results to the repo
+        if: always()
+        run: |
+          rm -rf __pycache__
+          git config user.name "momentum-bot"
+          git config user.email "momentum-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Test results" && git push)
